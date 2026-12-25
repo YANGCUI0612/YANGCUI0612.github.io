@@ -18,7 +18,7 @@ The Apache License 2.0 in `LICENSE` covers **the code only**. It does not cover 
 |---|---|---|
 | Sound effects | RPG Maker VX Ace, Gotcha Gotcha Games Inc. | All rights reserved, see above |
 | Map tiles | [Open RPG Fantasy Tilesets](https://finalbossblues.itch.io/openrtp-tiles) by finalbossblues | CC0 |
-| People | [16x18 characters](https://opengameart.org/content/twelve-16x18-rpg-sprites-plus-base) by Antifarea (Charles Gabriel), commissioned by OpenGameArt.org; two of them recoloured | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| People | [16x18 characters](https://opengameart.org/content/twelve-16x18-rpg-sprites-plus-base) by Antifarea (Charles Gabriel), commissioned by OpenGameArt.org; two of them changed | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Cats | After [2D Pixel Art Cat Sprites](https://elthen.itch.io/2d-pixel-art-cat-sprites) by Elthen, recoloured | See the author's page |
 | Snoopy | A character of Peanuts Worldwide LLC | All rights reserved |
 | Journal covers and university logos | Their publishers and universities | All rights reserved |
