@@ -575,7 +575,7 @@ const PEOPLE={
     read:'You read one of the papers! The librarian will be so pleased.',shrine:'So you found the gap in the trees. Did you draw a good fortune?',home:'It\'s quiet out here. The cats must have gone home.',
     name:'Yi',play:'One more round, and then it\'s nap time.',night:'It\'s getting late. Shall I have some tea brought out?',snow:'It\'s freezing today. I should have brought my gloves.',
     rest:['If you\'re in a hurry, the menu can take you anywhere. It can change the season, too.','If you get lost, just come and find me.','Where would you like to go?'],
-    christmas:'Merry Christmas! I hope you like the lights. They took us all week.',newyear:'Happy New Year! Do you like the dress? I\'ve been saving it.',lunar:'Happy Lunar New Year! Please have some dumplings. We made far too many.',catday:'Happy Cat Day! The cats are probably expecting extra treats today.',tanabata:'Happy Tanabata! There\'s bamboo by the notice board, if you\'d like to read the wishes.',moon:'Happy Mid-Autumn Festival! We put some moon cakes out, if you\'d like one.',halloween:'Happy Halloween! I\'m afraid half the candy is already gone. I couldn\'t help myself.'},
+    christmas:'Merry Christmas! I hope you like the lights. They took us all week.',newyear:'Happy New Year! I\'ve been saving this dress for today.',lunar:'Happy Lunar New Year! Please have some dumplings. We made far too many.',catday:'Happy Cat Day! The cats are probably expecting extra treats today.',tanabata:'Happy Tanabata! There\'s bamboo by the notice board, if you\'d like to read the wishes.',moon:'Happy Mid-Autumn Festival! We put some moon cakes out, if you\'d like one.',halloween:'Happy Halloween! I\'m afraid half the candy is already gone. I couldn\'t help myself.'},
   /* knows the papers */
   librarian:{first:()=>[winter()?'Oh! Sorry, I was reading. Come in, you must be freezing.':'Oh! Sorry, I was reading. Come in, come in.','Looking for anything in particular, or just browsing? Either is fine.'],
     ask:a=>{const later=['Maybe later',()=>a.talk(['Of course, no pressure. They\'ll be here whenever you want.'])],take=re=>['I\'ll read it',()=>a.show('publications',paper(re))];
@@ -897,7 +897,7 @@ function warp(id,e){const from=map.id,leaf=e&&!reduce&&e.leaf;SE.door(from,id);
     if(reduce&&from==='about')seen.food=0;if(id==='village'&&seen.cats==='home'&&!seen.food&&performance.now()/1000>seen.until&&!(seen.kept&&look.time==='night')){seen.cats='out';seen.want='';seen.kept=false;delete maps.shrine;delete maps.village;delete maps.about}if(id==='shrine')seen.shrine=true;
     map=getMap(id);fit();if(id==='village'){const f=map.events.find(e=>e.id===from);if(f.leaf)f.leaf.forEach(o=>o.k=0);stand(...(f.back||[...f.front,'down']));banner=0}else{stand(...map.start,map.face||'up');banner=2.2}}}}
 /* another season or hour: the same places, drawn again, everybody where they were */
-function relook(){const old=map;maps={};map=getMap(old.id);const N=old.events.filter(e=>e.npc);let n=0;map.events.filter(e=>e.npc).forEach(e=>{const a=e.cat?N.find(q=>q.o.kitty===e.o.kitty):N.filter(q=>!q.cat)[n++],o=e.o;if(!a&&e.cat&&seen.cats==='called')leave(e);if(!a||a.counter||!!o.watch!==!!a.o.watch)return;const b=a.o;if(!e.cat){map.block(e.c,e.r,1,1,0);map.block(a.c,a.r)}for(const k of['c','r','px','py','x','y','dir','to','step','pose','side','t','rest','path','quick','plan','lift','perch','hide','em','halo','vigil','slow'])o[k]=b[k];if(o.plan)o.plan.forEach(s=>{if(s.enter)s.enter=map.events.find(q=>q.id==='about')});e.c=a.c;e.r=a.r;e.wait=a.wait});hero.em=null;dirty=true}
+function relook(){const old=map;maps={};map=getMap(old.id);const N=old.events.filter(e=>e.npc);let n=0;map.events.filter(e=>e.npc).forEach(e=>{const a=e.cat?N.find(q=>q.o.kitty===e.o.kitty):N.filter(q=>!q.cat)[n++],o=e.o;if(!a&&e.cat&&seen.cats==='called')leave(e);if(!a||a.counter||!!o.watch!==!!a.o.watch)return;const b=a.o;if(!e.cat){map.block(e.c,e.r,1,1,0);map.block(a.c,a.r)}for(const k of['c','r','px','py','x','y','dir','to','step','pose','side','t','rest','path','quick','plan','lift','perch','hide','em','halo','vigil','slow'])o[k]=b[k];if(o.plan)o.plan.forEach(s=>{if(s.enter)s.enter=map.events.find(q=>q.id==='about')});e.c=a.c;e.r=a.r;e.wait=a.wait});dirty=true}
 const at=()=>[Math.round(hero.x/T),Math.round(hero.y/T)];
 function route(from,to){
   const N=map.w*map.h,cost=new Float32Array(N*4).fill(1e9),prev=new Int32Array(N*4).fill(-1),q=[];
@@ -943,7 +943,7 @@ function villagers(dt,settle){for(const e of map.events){if(!e.roam)continue;con
 /* ── Yi ── the whole village is hers: she strolls from one place to the next, and when the cats are about she gets out the ribbon */
 const STROLL=[[9,8,'up'],[13,8,'up'],[18,9,'up'],[6,20,'left'],[25,18,'right'],[24,19,'right'],[23,18,'up'],[22,15,'left'],[23,9,'left'],[28,8,'up'],[27,6,'right'],[4,9,'up'],[9,14,'left'],[10,19,'up'],[14,22,'down'],[19,21,'up'],[13,12,'down'],[17,12,'down'],[8,20,'left'],[26,9,'right']];
 const engaged=e=>{const o=e.o;return o.vigil||o.watch||o.leap||o.game||o.hide>0||e.hold>0||o.follow>0||!!(o.plan&&o.plan.length)};
-const dressed=()=>['newyear','lunar'].includes(look.feast)?5:late()?4:SEASONS.indexOf(look.season);
+const dressed=()=>['newyear','lunar'].includes(look.feast)?5:SEASONS.indexOf(look.season);
 /* somebody who stands in the way is walked around */
 function head_for(e,to,goal){const[hc,hr]=at(),clear=map.free(hc,hr);if(clear)map.block(hc,hr);const w=route([e.c,e.r],to);if(clear)map.block(hc,hr,1,1,0);const z=w[w.length-1]||[e.c,e.r];if(z[0]!==to[0]||z[1]!==to[1])return false;Object.assign(e.o,{way:w,goal,stuck:0});return true}
 function next_(e){const o=e.o,any=l=>l[Math.random()*l.length|0],L=map.events.filter(q=>q.cat&&!engaged(q));
@@ -971,7 +971,6 @@ function greet(o,dt){for(const q of map.events){if(!q.npc||q.cat||q.lady||q.coun
     if(d<2.7&&!p.seen){p.seen=p.dir;p.dir=Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';p.nod=.8;dirty=true}else if(d>4&&p.seen){p.dir=p.seen;p.seen=null;dirty=true}}}
 function strolls(dt,settle){const e=map.events.find(q=>q.lady);if(!e)return;const o=e.o,[hc,hr]=at(),n=hero.path[0],taken=(c,r)=>!map.free(c,r)||c===hc&&r===hr||n&&n[0]===c&&n[1]===r;
   greet(o,dt);if(o.dip>0){o.dip-=dt;dirty=true}if(o.twirl>0){o.twirl-=dt;dirty=true}
-  const near=Math.hypot(hero.x-o.px,hero.y-o.py)/T;hero.fond=(hero.fond||0)-dt;if(near<1.9&&hero.fond<=0&&!settle&&!reduce){hero.fond=30;hero.em={k:'love',t:0}}
   if(e.wait>0&&!o.to){e.wait-=dt;return}
   let left=dt*T*2.5;
   while(left>1e-4){
@@ -1063,7 +1062,6 @@ function drawMap(){
     if(!reduce&&snow)drift();if(!reduce&&late()&&(look.feast==='newyear'||look.feast==='lunar'))fireworks()}
   for(const o of map.objs)if(o.halo>0)ring(mg,Math.round(o.x)-cx+(o.side?6:3),Math.round(o.y)-cy+(!reduce&&Math.floor(clock/1.1)&1),o.halo);
   for(const e of map.events)if(e.o.em&&!(e.o.hide>0)){const m=e.o.em,f=m.loop?Math.floor(m.t*3)%8:Math.min(7,Math.floor(m.t*9));const side=m.k==='talk'&&hero.y<e.o.y&&Math.abs(hero.x-e.o.x)<T?e.lady?20:13:0;emote(mg,m.k,f,Math.round(e.o.x)-cx+side,Math.round(e.o.y)-cy-(m.loop?7:10)+(side?4:e.lady?-16:0))}
-  if(hero.em)emote(mg,hero.em.k,Math.min(7,Math.floor(hero.em.t*9)),Math.round(hero.x)-cx,Math.round(hero.y)-cy-14);
 }
 /* what is in the air: petals, butterflies, leaves, snow. Everything drifts with the ground, not with the screen */
 const wrapped=(v,n)=>((v%n)+n)%n;
@@ -1122,7 +1120,7 @@ function message(pages,then){
 const faced=(pages,then)=>{const m=message(pages,then);m.face=true;m.layout();return m},touch=matchMedia('(pointer:coarse)').matches;
 const hello=()=>HELLO[look.feast]||'Welcome.',welcome=()=>{const m=faced([hello().replace('Welcome','Welcome back')]);m.pass=true;return m};
 const greeting=()=>{const m=faced([`${hello()}\n${touch?'Tap':'Click'} anywhere to come in.`]);m.key=k=>{if(k==='ok')form()};return m};
-const hint=()=>{const m=faced([touch?'Tap a spot and I\'ll walk there. The menu is in the corner.':'Click a spot and I\'ll walk there. Arrow keys work too, and X opens the menu.']);m.pass=true;return m};
+const hint=()=>{const m=faced([touch?'Tap a spot to walk there. The menu is in the corner.':'Click a spot to walk there. Arrow keys work too, and X opens the menu.']);m.pass=true;return m};
 const PLACES=['publications','experience','conferences','tools','about','contact'];
 function mainMenu(){
   const it=[...PLACES.map(id=>[SECTIONS[id].title,()=>open(SECTIONS[id].items.length>1?listing(id):detail(id,0))]),['',()=>{look.season=SEASONS[(SEASONS.indexOf(look.season)+1)%4];auto=false;SE.move();relook()}],['',()=>{look.time=TIMES[(TIMES.indexOf(look.time)+1)%4];auto=false;SE.move();relook()}],['',()=>{loud=!loud;try{localStorage.setItem('sound',loud?'on':'off')}catch{}wake();SE.ok();dirty=true}],['List view',plain],['Close',()=>close()]];
@@ -1211,7 +1209,7 @@ function update(dt){
   const w=ui[ui.length-1];if(w){if(w.t<1){w.t=Math.min(1,w.t+dt*8);dirty=true}else if(w.step)w.step(dt)}
   if(scene!=='title'){const now=scene==='map';if(!ui.length){for(const e of map.events)if(e.npc&&!e.cat&&e.o.em){e.o.em=null;dirty=true}villagers(dt,!now&&grains.t>FORM*.78);if(now)move(dt)}
     if(!ui.length)strolls(dt,!now&&grains.t>FORM*.78);
-    if(hero.em&&(hero.em.t+=dt)>1.8){hero.em=null;dirty=true}cats(dt,ui.length>0)}
+    cats(dt,ui.length>0)}
 }
 function drawWorld(){if(scene==='title')drawTitle();else drawMap()}
 function draw(){
